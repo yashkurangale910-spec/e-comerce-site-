@@ -1,0 +1,123 @@
+.search-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+}
+
+.search-container {
+    background: #fff;
+    padding-top: 80px;
+    padding-bottom: 60px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    z-index: 2001;
+}
+
+.search-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.search-input-wrapper {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon-inner {
+    position: absolute;
+    left: 0;
+    color: #888;
+}
+
+.search-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #eee;
+    padding: 1rem 0 1rem 2.5rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #000;
+}
+
+.close-search {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #000;
+    transition: transform 0.3s ease;
+}
+
+.close-search:hover {
+    transform: rotate(90deg);
+}
+
+.search-content {
+    max-width: 800px;
+    margin: 3rem auto 0;
+}
+
+.search-section-title {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: #888;
+    margin-bottom: 1.5rem;
+}
+
+.popular-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.popular-item {
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    padding: 0.6rem 1.2rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.popular-item:hover {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+}
+
+.search-backdrop {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .search-container {
+        padding-top: 60px;
+    }
+
+    .search-input {
+        font-size: 1.1rem;
+    }
+}
