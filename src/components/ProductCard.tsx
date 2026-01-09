@@ -1,26 +1,33 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingBag, Eye } from 'lucide-react';
+import { useCart } from '../context/CartContext';
+import type { Product } from '../types/Product';
 import './ProductCard.css';
 
 interface ProductCardProps {
-    id: number;
-    name: string;
-    price: string;
-    image: string;
-    hoverImage: string;
-    tag?: string;
+    product: Product;
+    onQuickView: (product: Product) => void;
 }
 
-const ProductCard: React.FC<ProductCardProps> = ({ name, price, image, hoverImage, tag }) => {
+const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }) => {
     const [isHovered, setIsHovered] = useState(false);
+    const [showToast, setShowToast] = useState(false);
+    const { addToCart } = useCart();
 
     const handleQuickView = () => {
-        alert(`Quick View: ${name}\nPrice: ${price}\n\nThis would open a product detail modal.`);
+        onQuickView(product);
     };
 
     const handleQuickAdd = () => {
-        alert(`Added "${name}" to cart!\nPrice: ${price}`);
+        addToCart({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image
+        });
+        setShowToast(true);
+        setTimeout(() => setShowToast(false), 2000);
     };
 
     return (
@@ -34,16 +41,16 @@ const ProductCard: React.FC<ProductCardProps> = ({ name, price, image, hoverImag
             transition={{ duration: 0.5 }}
         >
             <div className="product-image-wrapper">
-                {tag && <span className="product-tag">{tag}</span>}
+                {product.tag && <span className="product-tag">{product.tag}</span>}
 
                 <img
-                    src={image}
-                    alt={name}
+                    src={product.image}
+                    alt={product.name}
                     className={`product-image ${isHovered ? 'hidden' : ''}`}
                 />
                 <img
-                    src={hoverImage}
-                    alt={`${name} detail`}
+                    src={product.hoverImage}
+                    alt={`${product.name} detail`}
                     className={`product-image hover-image ${isHovered ? 'visible' : ''}`}
                 />
 
@@ -69,9 +76,22 @@ const ProductCard: React.FC<ProductCardProps> = ({ name, price, image, hoverImag
             </div>
 
             <div className="product-info">
-                <h3 className="product-name">{name}</h3>
-                <p className="product-price">{price}</p>
+                <h3 className="product-name">{product.name}</h3>
+                <p className="product-price">{product.price}</p>
             </div>
+
+            <AnimatePresence>
+                {showToast && (
+                    <motion.div
+                        className="add-to-cart-toast"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -20 }}
+                    >
+                        Added to bag!
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </motion.div>
     );
 };

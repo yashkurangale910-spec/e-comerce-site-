@@ -3,6 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, User, ShoppingBag, Menu, X } from 'lucide-react';
 import SearchOverlay from './SearchOverlay';
 import CartDrawer from './CartDrawer';
+import ProductDetail from './ProductDetail';
+import { useCart } from '../context/CartContext';
+import type { Product } from '../types/Product';
 import './Navbar.css';
 
 const Navbar: React.FC = () => {
@@ -10,6 +13,8 @@ const Navbar: React.FC = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [isCartOpen, setIsCartOpen] = useState(false);
+    const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+    const { cartCount } = useCart();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -26,6 +31,10 @@ const Navbar: React.FC = () => {
         { name: 'Small Leather Goods', href: '#' },
         { name: 'About', href: '#' },
     ];
+
+    const handleProductClick = (product: Product) => {
+        setSelectedProduct(product);
+    };
 
     return (
         <>
@@ -63,14 +72,26 @@ const Navbar: React.FC = () => {
                             onClick={() => setIsCartOpen(true)}
                         >
                             <ShoppingBag size={20} strokeWidth={1.5} />
-                            <span className="bag-count">0</span>
+                            <span className="bag-count">{cartCount}</span>
                         </button>
                     </div>
                 </div>
             </nav>
 
-            <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+            <SearchOverlay
+                isOpen={isSearchOpen}
+                onClose={() => setIsSearchOpen(false)}
+                onProductClick={handleProductClick}
+            />
             <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+
+            {selectedProduct && (
+                <ProductDetail
+                    product={selectedProduct}
+                    isOpen={!!selectedProduct}
+                    onClose={() => setSelectedProduct(null)}
+                />
+            )}
 
             <AnimatePresence>
                 {isMobileMenuOpen && (

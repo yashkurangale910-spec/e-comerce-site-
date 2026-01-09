@@ -1,48 +1,49 @@
-import React from 'react';
+import React, { useState } from 'react';
 import ProductCard from './ProductCard';
+import ProductDetail from './ProductDetail';
+import { products } from '../data/products';
+import type { Product } from '../types/Product';
 import './ProductGrid.css';
 
 const ProductGrid: React.FC = () => {
-    const products = [
-        {
-            id: 1,
-            name: "Classic Easy Tote",
-            price: "$248",
-            image: "/products/tote-front.png",
-            hoverImage: "/products/tote-hover.png",
-            tag: "Best Seller"
-        },
-        {
-            id: 2,
-            name: "Structured Leather Tote",
-            price: "$278",
-            image: "/products/structured-front.png",
-            hoverImage: "/products/structured-hover.png",
-            tag: "New Arrival"
-        },
-        {
-            id: 3,
-            name: "Leather Travel Case Set",
-            price: "$128",
-            image: "/products/pouch-front.png",
-            hoverImage: "/products/pouch-hover.png"
-        }
-    ];
+    const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
+    const handleQuickView = (product: Product) => {
+        setSelectedProduct(product);
+    };
+
+    const handleCloseDetail = () => {
+        setSelectedProduct(null);
+    };
 
     return (
-        <section className="product-grid-section">
-            <div className="container">
-                <div className="grid-header">
-                    <h2 className="grid-title">Essential Collection</h2>
-                    <p className="grid-subtitle">Discover our most-loved pieces, designed for the modern woman.</p>
+        <>
+            <section className="product-grid-section">
+                <div className="container">
+                    <div className="grid-header">
+                        <h2 className="grid-title">Essential Collection</h2>
+                        <p className="grid-subtitle">Discover our most-loved pieces, designed for the modern woman.</p>
+                    </div>
+                    <div className="product-grid">
+                        {products.slice(0, 3).map(product => (
+                            <ProductCard
+                                key={product.id}
+                                product={product}
+                                onQuickView={handleQuickView}
+                            />
+                        ))}
+                    </div>
                 </div>
-                <div className="product-grid">
-                    {products.map(product => (
-                        <ProductCard key={product.id} {...product} />
-                    ))}
-                </div>
-            </div>
-        </section>
+            </section>
+
+            {selectedProduct && (
+                <ProductDetail
+                    product={selectedProduct}
+                    isOpen={!!selectedProduct}
+                    onClose={handleCloseDetail}
+                />
+            )}
+        </>
     );
 };
 

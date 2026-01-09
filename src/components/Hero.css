@@ -5,6 +5,8 @@
     overflow: hidden;
     display: flex;
     align-items: center;
+    margin-top: 120px;
+    /* Account for navbar + announcement bar */
 }
 
 .hero-image-container {
